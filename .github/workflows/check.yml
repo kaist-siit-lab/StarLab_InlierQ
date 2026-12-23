@@ -1,0 +1,19 @@
+name: check
+
+on: [push, pull_request]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Python syntax
+        run: python -m compileall -q Detector2D scripts tests
+      - name: Shell syntax
+        run: |
+          for f in scripts/*.sh Detector2D/setup.sh Detector2D/w4a16/run.sh Detector2D/w4a16/calibrate.sh Detector2D/w4a4/run.sh; do
+            bash -n "$f"
+          done
