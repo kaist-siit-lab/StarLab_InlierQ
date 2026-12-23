@@ -40,6 +40,13 @@ Both recipes support Faster R-CNN with ResNet-50 and RetinaNet with RegNet-3.2GF
 | W4A4 with SmoothQuant | [Detector2D/w4a4](Detector2D/w4a4/) | [calib_det2d_w4a4.sh](scripts/calib_det2d_w4a4.sh) |
 
 
+## Supported GPUs
+
+- Calibration runs in PyTorch on CUDA GPUs supported by the environment in `Detector2D/setup.sh`.
+- The W4A4 native backend (CUTLASS and fused INT4 kernels) and the latency benchmark are compiled for SM89 only (RTX 4090 / 4090 D).
+- The W4A16 driver loads an SM89 cubin on RTX 4090 and a PTX fallback on other GPUs (compute capability 7.5 or newer).
+
+
 ## TODO
 - [ ] Add W4A8 support.
 - [ ] Add W8A8 support.
