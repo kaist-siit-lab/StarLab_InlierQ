@@ -5,7 +5,7 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
 model=${1:-faster_rcnn}
 if [[ $# -gt 1 || ( "$model" != faster_rcnn && "$model" != retinanet ) ]]; then
-  echo "Usage: bash scripts/run_detector2d_w4a16.sh [faster_rcnn|retinanet]" >&2
+  echo "Usage: bash scripts/calib_det2d_w4a16.sh [faster_rcnn|retinanet]" >&2
   exit 2
 fi
 
