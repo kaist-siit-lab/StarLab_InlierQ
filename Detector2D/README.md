@@ -64,6 +64,19 @@ GPU=0 bash scripts/calib_det2d_w4a16.sh faster_rcnn
 GPU=0 bash scripts/calib_det2d_w4a4.sh faster_rcnn
 ```
 
+| Variable | Default | Used by | Meaning |
+| --- | --- | --- | --- |
+| `GPU` | `0` | both | GPU index (sets `CUDA_VISIBLE_DEVICES`) |
+| `COCO_ROOT` | `data/coco` | both | COCO root directory |
+| `OUTPUT_DIR` | `results/<model>_..._<timestamp>` | both | Result directory |
+| `SAMPLES` | `64` | both | Number of COCO training images for calibration |
+| `SEED` | `1005` | both | Calibration seed |
+| `GROUP_SIZE` | `64` | W4A16 | Weight quantization group size |
+| `INLIER_RATIO` | `0.05` | W4A16 | Share of top-saliency sites kept as inliers |
+| `STEPS` | `1000` | W4A4 | Layer-wise reconstruction updates |
+| `BLOCK_STEPS` | `1000` | W4A4 | Block-wise reconstruction updates |
+| `LIMIT` | unset (all) | both | Number of val2017 images for validation |
+
 - **W4A16** uses per-group affine W4 with group size 64 and FP16 activations. The top 5% inlier sites supply AWQ statistics and reconstruction errors for 20 scale candidates and 10 clipping candidates. Calibration writes `quantized.pt`; full reference-backend COCO validation writes `w4a16_metrics.json`.
 - **W4A4** uses per-channel symmetric W4 and per-tensor affine A4 with the mixed-precision exceptions described below in the W4A4 guide. A two-component GMM selects sites at posterior probability 0.9 or higher. After foldable-only smoothing, AdamW fits weight and activation scales for 1,000 layer-wise and 1,000 block-wise updates with a fixed activation zero-point. The launcher builds missing native dependencies, packs the reconstructed checkpoint, and evaluates it on val2017 with folded smoothing and the native CUTLASS backend. Outputs include `layerwise/quantized.pt`, `block/quantized.pt`, `packed.pt` and `coco_metrics.json`. The latency benchmark is separate from this AP evaluation.
 
