@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Inlier-Centric Post-Training Quantization for Object Detection Models"
+authors:
+  - family-names: Kim
+    given-names: Minsu
+  - family-names: Lee
+    given-names: Dongyeun
+  - family-names: Yu
+    given-names: Jaemyung
+  - family-names: Hur
+    given-names: Jiwan
+  - family-names: Kim
+    given-names: Giseop
+  - family-names: Kim
+    given-names: Junmo
+year: 2026
+repository-code: "https://github.com/kaist-siit-lab/StarLab_InlierQ"
+preferred-citation:
+  type: conference-paper
+  title: "Inlier-Centric Post-Training Quantization for Object Detection Models"
+  authors:
+    - family-names: Kim
+      given-names: Minsu
+    - family-names: Lee
+      given-names: Dongyeun
+    - family-names: Yu
+      given-names: Jaemyung
+    - family-names: Hur
+      given-names: Jiwan
+    - family-names: Kim
+      given-names: Giseop
+    - family-names: Kim
+      given-names: Junmo
+  collection-title: "International Conference on Learning Representations"
+  year: 2026
+  start: 141556
+  end: 141567
