@@ -23,6 +23,11 @@ COCO val2017 accuracy with calibration seed 1005. All scores are on a 0-100 scal
 | RetinaNet (RegNet-3.2GF) | W4A4 | 35.9 | 53.9 | 38.6 |
 
 
+On an RTX 4090 D at batch size 1, W4A4 runs 1.71x (Faster R-CNN) and 1.72x (RetinaNet) faster than FP16.
+W4A16 reduces the model size by 48.1% and 55.8%, respectively.
+See [Detector2D/README.md](Detector2D/README.md#inference-efficiency-on-rtx-4090-d) for the full latency and memory tables.
+
+
 ## Code
 
 ### [2D Object Detection](Detector2D/)
