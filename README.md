@@ -9,6 +9,20 @@ We define an inlier as an activation vector at a spatial location where perturbi
 - **W4A16 with AWQ**: We tune AWQ channel scales and per-group weight clipping thresholds to minimize reconstruction error on the selected inlier activation vectors.
 - **W4A4 with SmoothQuant**: We choose smoothing scales over inliers, and then refine weight and activation quantization scales through layer-wise and block-wise reconstruction.
 
+## Results
+
+COCO val2017 accuracy with calibration seed 1005. All scores are on a 0-100 scale.
+
+| Detector | Precision | AP | AP50 | AP75 |
+| --- | --- | ---: | ---: | ---: |
+| Faster R-CNN (ResNet-50) | FP32 | 37.9 | 58.1 | 41.2 |
+| Faster R-CNN (ResNet-50) | W4A16 | 36.5 | 57.0 | 39.3 |
+| Faster R-CNN (ResNet-50) | W4A4 | 35.2 | 55.5 | 38.0 |
+| RetinaNet (RegNet-3.2GF) | FP32 | 39.0 | 58.4 | 41.9 |
+| RetinaNet (RegNet-3.2GF) | W4A16 | 38.3 | 57.2 | 40.9 |
+| RetinaNet (RegNet-3.2GF) | W4A4 | 35.9 | 53.9 | 38.6 |
+
+
 ## Code
 
 ### [2D Object Detection](Detector2D/)
