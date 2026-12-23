@@ -61,8 +61,8 @@ def run(op, qa, consumer=None):
         or qa.shape[-2:] != (op.groups, op.packed.shape[-1])
     ):
         raise ValueError("Expected grouped NHWC INT4 words matching this layer")
-    if not qa.is_cuda or torch.cuda.get_device_capability(qa.device)[0] != 8:
-        raise RuntimeError("This CUTLASS build targets SM8x GPUs such as the RTX 4090")
+    if not qa.is_cuda or torch.cuda.get_device_capability(qa.device) != (8, 9):
+        raise RuntimeError("This CUTLASS build is compiled for SM89 (RTX 4090 / 4090 D) only")
     if any(
         t.dtype != torch.float32 for t in (op.smooth, op.weight_scale, op.activation_scale, op.bias)
     ):
