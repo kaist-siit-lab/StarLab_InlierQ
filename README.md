@@ -31,7 +31,7 @@ Both recipes support Faster R-CNN with ResNet-50 and RetinaNet with RegNet-3.2GF
 ```bibtex
 @inproceedings{kim2026inlier,
   title={Inlier-centric post-training quantization for object detection models},
-  author={Kim, Minsu and Lee, Dongyeun and Yu, Jaemyung and Kim, Giseop and Kim, Junmo and others},
+  author={Kim, Minsu and Lee, Dongyeun and Yu, Jaemyung and Hur, Jiwan and Kim, Giseop and Kim, Junmo},
   booktitle={International Conference on Learning Representations},
   volume={2026},
   pages={141556--141567},
