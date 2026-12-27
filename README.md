@@ -47,6 +47,20 @@ Both recipes support Faster R-CNN with ResNet-50 and RetinaNet with RegNet-3.2GF
 - The W4A16 driver loads an SM89 cubin on RTX 4090 and a PTX fallback on other GPUs (compute capability 7.5 or newer).
 
 
+## Environment
+
+`Detector2D/setup.sh` installs these versions.
+
+| Component | Version |
+| --- | --- |
+| Python | 3.10 |
+| PyTorch | 2.0.1+cu118 |
+| torchvision | 0.15.2+cu118 |
+| mmcv-full | 1.7.2 |
+| mmdet | 2.28.2 |
+| nvcc | 11.8 or newer (for `scripts/build_native.sh`) |
+
+
 ## TODO
 - [ ] Add W4A8 support.
 - [ ] Add W8A8 support.
